@@ -8,7 +8,10 @@ def factorial(n: int) -> int:
     Recursive case:
     - n * factorial(n - 1)
     """
-    pass
+    if n == 0:
+        return 1
+    else:
+        return n * factorial(n - 1)
 
 
 def fibonacci(n: int) -> int:
@@ -22,7 +25,10 @@ def fibonacci(n: int) -> int:
     Recursive case:
     - fibonacci(n-1) + fibonacci(n-2)
     """
-    pass
+    if n == 0 or n == 1:
+        return n
+    else:
+        return fibonacci(n - 1) + fibonacci(n - 2)
 
 
 def sum_list(numbers: list[int]) -> int:
@@ -35,7 +41,10 @@ def sum_list(numbers: list[int]) -> int:
     Recursive case:
     - first element + sum of the rest
     """
-    pass
+    if not numbers:
+        return 0
+    else:
+        return numbers[0] + sum_list(numbers[1:])
 
 
 def reverse_string(text: str) -> str:
@@ -48,7 +57,12 @@ def reverse_string(text: str) -> str:
     Recursive case:
     - last character + reverse of remaining string
     """
-    pass
+    if not text:
+        return ""
+    if len(text) == 1:
+        return text
+    else:
+        return text[-1] + reverse_string(text[:-1])
 
 
 def flatten_list(items: list) -> list:
@@ -62,4 +76,13 @@ def flatten_list(items: list) -> list:
     - if element is a list, flatten it
     - otherwise, include the element
     """
-    pass
+    res = []
+    if not items:
+        return []
+    else:
+        for item in items:
+            if isinstance(item, list):
+                res.extend(flatten_list(item))
+            else:
+                res.append(item)
+        return res
